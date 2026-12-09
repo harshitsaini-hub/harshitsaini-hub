@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
       - name: Refresh README activity section
         uses: jamesgeorge007/github-activity-readme@master
         with:
