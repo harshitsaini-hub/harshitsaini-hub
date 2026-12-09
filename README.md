@@ -162,7 +162,7 @@ One-line impact statement with a real number or outcome.
 ### GitHub Analytics
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.shion.dev/api?username=harshitsaini-hub&show_icons=true&theme=transparent&title_color=c084fc&icon_color=a855f7&text_color=9333ea&hide_border=true&include_all_commits=true&hide_rank=true&hide=stars&custom_title=Harshit%20Saini%27s%20GitHub%20Stats" alt="GitHub Stats" />
+  <img height="170" src="https://github-readme-stats.shion.dev/api?username=harshitsaini-hub&show_icons=true&theme=transparent&title_color=c084fc&icon_color=a855f7&text_color=9333ea&hide_border=true&include_all_commits=true&hide_rank=true&hide=stars,issues,contribs&custom_title=Harshit%20Saini%27s%20GitHub%20Stats" alt="GitHub Stats" />
   <img height="170" src="https://github-readme-stats.shion.dev/api/top-langs/?username=harshitsaini-hub&layout=compact&theme=transparent&title_color=c084fc&text_color=a855f7&hide_border=true&include_all_commits=true&langs_count=8" alt="Top Languages" />
 </p>
 
