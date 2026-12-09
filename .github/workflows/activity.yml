@@ -16,10 +16,68 @@ jobs:
       - name: Check out the repo
         uses: actions/checkout@v4
 
-      - name: Refresh README activity section
-        uses: jamesgeorge007/github-activity-readme@master
+      - name: Build recent activity list
+        uses: actions/github-script@v7
         with:
-          MAX_LINES: 6
-          COMMIT_MSG: "chore: update recent activity"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const username = context.repo.owner;
+            const profileRepo = `${username}/${username}`;
+
+            const { data: events } = await github.rest.activity.listPublicEventsForUser({
+              username,
+              per_page: 100,
+            });
+
+            const seen = new Set();
+            const lines = [];
+            for (const e of events) {
+              const repo = e.repo.name;
+              if (repo === profileRepo) continue;
+              const day = e.created_at.slice(0, 10);
+              const link = `[${repo}](https://github.com/${repo})`;
+              let text = null;
+
+              if (e.type === 'PushEvent') {
+                text = `Pushed to ${link}`;
+              } else if (e.type === 'PullRequestEvent') {
+                const p = e.payload;
+                const verb = p.action === 'closed' && p.pull_request && p.pull_request.merged
+                  ? 'Merged' : p.action === 'opened' ? 'Opened' : 'Updated';
+                text = `${verb} a pull request in ${link}`;
+              } else if (e.type === 'IssuesEvent') {
+                text = `${e.payload.action === 'opened' ? 'Opened' : 'Updated'} an issue in ${link}`;
+              } else if (e.type === 'CreateEvent' && e.payload.ref_type === 'repository') {
+                text = `Created repository ${link}`;
+              }
+
+              if (!text) continue;
+              const key = `${text}|${day}`;
+              if (seen.has(key)) continue;
+              seen.add(key);
+              lines.push(`- ${text} on ${day}`);
+              if (lines.length >= 6) break;
+            }
+
+            const body = lines.length ? lines.join('\n') : '_No recent public activity._';
+            const start = '<!--START_SECTION:activity-->';
+            const end = '<!--END_SECTION:activity-->';
+            const readme = fs.readFileSync('README.md', 'utf8');
+            const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+            if (!re.test(readme)) {
+              core.setFailed('Activity markers not found in README.md');
+              return;
+            }
+            fs.writeFileSync('README.md', readme.replace(re, () => `${start}\n${body}\n${end}`));
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update recent activity"
+          git push
