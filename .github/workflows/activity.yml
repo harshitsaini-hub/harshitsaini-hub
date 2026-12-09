@@ -35,7 +35,9 @@ jobs:
               const repo = e.repo.name;
               if (repo === profileRepo) continue;
               const day = e.created_at.slice(0, 10);
-              const link = `[${repo}](https://github.com/${repo})`;
+              const name = repo.split('/')[1];
+              const label = encodeURIComponent(name.replace(/-/g, '--').replace(/_/g, '__'));
+              const link = `<a href="https://github.com/${repo}"><img src="https://img.shields.io/badge/${label}-7C3AED?style=flat-square&logo=github&logoColor=white" alt="${name}" /></a>`;
               let text = null;
 
               if (e.type === 'PushEvent') {
