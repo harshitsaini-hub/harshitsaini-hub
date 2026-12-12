@@ -153,12 +153,12 @@ One-line impact statement with a real number or outcome.
 ### Recent Activity
 
 <!--START_SECTION:activity-->
+- Pushed to <a href="https://github.com/harshitsaini-hub/Varman-frontend"><img src="https://img.shields.io/badge/Varman--frontend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="Varman-frontend" /></a> on 2026-12-10
+- Pushed to <a href="https://github.com/harshitsaini-hub/varman-backend"><img src="https://img.shields.io/badge/varman--backend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="varman-backend" /></a> on 2026-12-10
+- Pushed to <a href="https://github.com/harshitsaini-hub/varman-backend"><img src="https://img.shields.io/badge/varman--backend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="varman-backend" /></a> on 2026-12-11
+- Pushed to <a href="https://github.com/harshitsaini-hub/Varman-frontend"><img src="https://img.shields.io/badge/Varman--frontend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="Varman-frontend" /></a> on 2026-12-11
 - Pushed to <a href="https://github.com/harshitsaini-hub/Varman-frontend"><img src="https://img.shields.io/badge/Varman--frontend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="Varman-frontend" /></a> on 2026-12-07
 - Pushed to <a href="https://github.com/harshitsaini-hub/varman-backend"><img src="https://img.shields.io/badge/varman--backend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="varman-backend" /></a> on 2026-12-06
-- Pushed to <a href="https://github.com/harshitsaini-hub/Varman-frontend"><img src="https://img.shields.io/badge/Varman--frontend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="Varman-frontend" /></a> on 2026-12-06
-- Pushed to <a href="https://github.com/harshitsaini-hub/visionIQ"><img src="https://img.shields.io/badge/visionIQ-7C3AED?style=flat-square&logo=github&logoColor=white" alt="visionIQ" /></a> on 2026-12-03
-- Pushed to <a href="https://github.com/harshitsaini-hub/visionIQ"><img src="https://img.shields.io/badge/visionIQ-7C3AED?style=flat-square&logo=github&logoColor=white" alt="visionIQ" /></a> on 2026-12-02
-- Pushed to <a href="https://github.com/harshitsaini-hub/varman-backend"><img src="https://img.shields.io/badge/varman--backend-7C3AED?style=flat-square&logo=github&logoColor=white" alt="varman-backend" /></a> on 2026-11-30
 <!--END_SECTION:activity-->
 
 <sub>Updated automatically by a scheduled GitHub Action.</sub>
